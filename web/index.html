@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCare - Student Complaint Management System | ADBMS Practical</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">🎓</div>
+                <span>CampusCare <small style="font-size: 0.72rem; color: var(--accent-cyan); font-weight: 600; margin-left: 4px;">ADBMS 26MCD1L211</small></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="sql-workbench.html" class="nav-link" style="color: var(--accent-cyan); font-weight: 600;">⚡ SQL Workbench</a></li>
+                <li><a href="login.html" class="nav-link">Sign In</a></li>
+                <li id="userNavSlot">
+                    <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                </li>
+                <li>
+                    <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme">☀️</button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-pill">
+                <span>📚 Master Practical Evaluation • Course 26MCD1L211</span>
+                <span>•</span>
+                <span>MySQL 8.0 &amp; Relational Engine</span>
+            </div>
+            <h1 class="hero-title">
+                Intelligent Student <span class="hero-gradient">Complaint Management</span><br>
+                &amp; Redressal System
+            </h1>
+            <p style="color: var(--text-secondary); max-width: 720px; margin: 0 auto 32px; font-size: 1.05rem; line-height: 1.7;">
+                An advanced 3NF normalized database system engineered to guarantee <strong>ACID transactional atomicity</strong>, enforce automated <strong>SLA timelines</strong>, and maintain transparent audit trails across university departments.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+                <a href="login.html" class="btn btn-primary" style="padding: 12px 28px; font-size: 1rem;">
+                    🚀 Portal Sign In (Students &amp; Officers)
+                </a>
+                <a href="sql-workbench.html" class="btn btn-secondary" style="padding: 12px 28px; font-size: 1rem;">
+                    🗄️ Launch 4-Phase SQL Workbench
+                </a>
+                <a href="register.html" class="btn btn-secondary" style="padding: 12px 20px;">
+                    📝 Student Registration
+                </a>
+            </div>
+        </section>
+
+        <!-- Live KPI Metrics Section -->
+        <div id="metricsContainer" class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value" id="metricTotal">6</div>
+                <div class="metric-label">Total Grievances Logged</div>
+                <div class="metric-trend" style="color: var(--brand-primary);">● Across 6 Campus Depts</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="metricPending" style="color: var(--accent-amber);">2</div>
+                <div class="metric-label">Pending Triage</div>
+                <div class="metric-trend" style="color: var(--accent-amber);">▲ Awaiting Assignment</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="metricProgress" style="color: var(--accent-cyan);">2</div>
+                <div class="metric-label">In Active Resolution</div>
+                <div class="metric-trend" style="color: var(--accent-cyan);">⏱️ Within SLA Window</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="metricResolved" style="color: var(--accent-emerald);">2</div>
+                <div class="metric-label">Resolved &amp; Committed</div>
+                <div class="metric-trend" style="color: var(--accent-emerald);">✔ Phase 4 ACID Committed</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="metricRating" style="color: #fbbf24;">4.8 ★</div>
+                <div class="metric-label">Student Satisfaction</div>
+                <div class="metric-trend" style="color: #fbbf24;">★ Verified Feedback</div>
+            </div>
+        </div>
+
+        <!-- 4-Phases Blueprint Compliance Showcase Card -->
+        <section class="table-card" style="border-color: rgba(99, 102, 241, 0.35); background: linear-gradient(180deg, rgba(17, 24, 39, 0.95) 0%, rgba(15, 23, 42, 0.85) 100%);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
+                <div>
+                    <span class="badge badge-resolved" style="margin-bottom: 6px;">Course Blueprint Compliance</span>
+                    <h3 style="font-size: 1.3rem; color: #fff; font-weight: 700;">
+                        🎓 26MCD1L211 ADBMS Practical Blueprint Alignment
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        Rigorous implementation covering Formative Assessment (20 Marks) &amp; Summative Evaluation (30 Marks).
+                    </p>
+                </div>
+                <a href="sql-workbench.html" class="btn btn-primary btn-sm">Test in SQL Workbench ⚡</a>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+                <!-- Phase 1 -->
+                <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: var(--radius-sm); border-top: 3px solid var(--brand-primary);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: var(--brand-primary); font-size: 0.9rem;">PHASE 1 (CLO1)</strong>
+                        <span class="badge badge-resolved" style="font-size: 0.7rem;">5 Marks</span>
+                    </div>
+                    <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: #fff;">Data Modelling &amp; 3NF Design</h4>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+                        7 normalized entities, 1:N and 1:1 cardinalities, elimination of partial and transitive dependencies into 3NF.
+                    </p>
+                </div>
+
+                <!-- Phase 2 -->
+                <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: var(--radius-sm); border-top: 3px solid var(--accent-cyan);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: var(--accent-cyan); font-size: 0.9rem;">PHASE 2 (CLO2)</strong>
+                        <span class="badge badge-resolved" style="font-size: 0.7rem;">5 Marks</span>
+                    </div>
+                    <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: #fff;">DDL, Constraints &amp; Aggregates</h4>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+                        DDL tables with PK/FK/CHECK constraints, realistic DML grievance seeding, and <code>GROUP BY / HAVING / COUNT()</code> analytics.
+                    </p>
+                </div>
+
+                <!-- Phase 3 -->
+                <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: var(--radius-sm); border-top: 3px solid var(--accent-emerald);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: var(--accent-emerald); font-size: 0.9rem;">PHASE 3 (CLO2, CLO3)</strong>
+                        <span class="badge badge-resolved" style="font-size: 0.7rem;">5 Marks</span>
+                    </div>
+                    <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: #fff;">Joins, Subqueries &amp; Views</h4>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+                        Multi-table Joins, Correlated Nested Subqueries (above-average volume), Views (<code>vw_active_complaints</code>), and Stored Procedures.
+                    </p>
+                </div>
+
+                <!-- Phase 4 -->
+                <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: var(--radius-sm); border-top: 3px solid var(--accent-amber);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: var(--accent-amber); font-size: 0.9rem;">PHASE 4 (CLO3)</strong>
+                        <span class="badge badge-resolved" style="font-size: 0.7rem;">5 Marks</span>
+                    </div>
+                    <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: #fff;">ACID Transactions &amp; Integrity</h4>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+                        <code>START TRANSACTION</code>, <code>COMMIT</code>, <code>ROLLBACK</code>, and <code>SAVEPOINT</code> demonstration with an immutable audit log.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visual ER Diagram Architecture -->
+        <section class="table-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div>
+                    <h3 style="font-size: 1.25rem; color: #fff; font-weight: 700;">
+                        📐 Phase 1 Relational ER Schema Architecture (7 Tables)
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.88rem;">
+                        Interactive representation of tables, Primary Keys (🔑), Foreign Keys (🔗), and referential integrity constraints.
+                    </p>
+                </div>
+                <span class="badge badge-progress">Normalized 3NF</span>
+            </div>
+
+            <div class="er-diagram-container">
+                <!-- Table 1: departments -->
+                <div class="er-table">
+                    <div class="er-table-header">
+                        <span>🏢 departments</span>
+                        <small style="color: var(--accent-cyan);">Master Table</small>
+                    </div>
+                    <div class="er-field"><span class="er-key">🔑 PK</span> department_id <span class="er-type">INT AUTO_INC</span></div>
+                    <div class="er-field"><span class="er-key">★ UQ</span> dept_code <span class="er-type">VARCHAR(10)</span></div>
+                    <div class="er-field">dept_name <span class="er-type">VARCHAR(100)</span></div>
+                    <div class="er-field">head_of_dept <span class="er-type">VARCHAR(100)</span></div>
+                    <div class="er-field">contact_email <span class="er-type">VARCHAR(100)</span></div>
+                    <div class="er-field">office_location <span class="er-type">VARCHAR(100)</span></div>
+                </div>
+
+                <!-- Table 2: categories -->
+                <div class="er-table">
+                    <div class="er-table-header">
+                        <span>🏷️ categories</span>
+                        <small style="color: var(--accent-cyan);">SLA Engine</small>
+                    </div>
+                    <div class="er-field"><span class="er-key">🔑 PK</span> category_id <span class="er-type">INT AUTO_INC</span></div>
+                    <div class="er-field"><span class="er-key">★ UQ</span> category_name <span class="er-type">VARCHAR(80)</span></div>
+                    <div class="er-field"><span class="er-key">🔗 FK</span> default_department_id <span class="er-type">INT -> depts</span></div>
+                    <div class="er-field">sla_hours <span class="er-type">INT (CHECK > 0)</span></div>
+                    <div class="er-field">priority_level <span class="er-type">ENUM(...)</span></div>
+                </div>
+
+                <!-- Table 3: students -->
+                <div class="er-table">
+                    <div class="er-table-header">
+                        <span>👨‍🎓 students</span>
+                        <small style="color: var(--accent-cyan);">User Entity</small>
+                    </div>
+                    <div class="er-field"><span class="er-key">🔑 PK</span> student_id <span class="er-type">INT AUTO_INC</span></div>
+                    <div class="er-field"><span class="er-key">★ UQ</span> roll_no <span class="er-type">VARCHAR(20)</span></div>
+                    <div class="er-field">first_name, last_name <span class="er-type">VARCHAR(50)</span></div>
+                    <div class="er-field">email, phone <span class="er-type">VARCHAR(...)</span></div>
+                    <div class="er-field"><span class="er-key">🔗 FK</span> department_id <span class="er-type">INT -> depts</span></div>
+                    <div class="er-field">hostel_resident, room_no <span class="er-type">BOOLEAN, VARCHAR</span></div>
+                </div>
+
+                <!-- Table 4: complaints -->
+                <div class="er-table" style="border: 2px solid rgba(99, 102, 241, 0.5);">
+                    <div class="er-table-header" style="background: rgba(99, 102, 241, 0.3);">
+                        <span>📜 complaints (CORE)</span>
+                        <small style="color: #fff; font-weight: 700;">Central Relation</small>
+                    </div>
+                    <div class="er-field"><span class="er-key">🔑 PK</span> complaint_id <span class="er-type">INT AUTO_INC</span></div>
+                    <div class="er-field"><span class="er-key">★ UQ</span> tracking_id <span class="er-type">VARCHAR(30)</span></div>
+                    <div class="er-field"><span class="er-key">🔗 FK</span> student_id <span class="er-type">INT -> students</span></div>
+                    <div class="er-field"><span class="er-key">🔗 FK</span> category_id <span class="er-type">INT -> categories</span></div>
+                    <div class="er-field"><span class="er-key">🔗 FK</span> department_id <span class="er-type">INT -> depts</span></div>
+                    <div class="er-field"><span class="er-key">🔗 FK</span> assigned_staff_id <span class="er-type">INT -> staff</span></div>
+                    <div class="er-field">title, description <span class="er-type">VARCHAR, TEXT</span></div>
+                    <div class="er-field">status, priority <span class="er-type">ENUM(...)</span></div>
+                </div>
+
+                <!-- Table 5: staff -->
+                <div class="er-table">
+                    <div class="er-table-header">
+                        <span>🛡️ staff</span>
+                        <small style="color: var(--accent-cyan);">Officers</small>
+                    </div>
+                    <div class="er-field"><span class="er-key">🔑 PK</span> staff_id <span class="er-type">INT AUTO_INC</span></div>
+                    <div class="er-field">full_name, email <span class="er-type">VARCHAR(...)</span></div>
+                    <div class="er-field"><span class="er-key">🔗 FK</span> department_id <span class="er-type">INT -> depts</span></div>
+                    <div class="er-field">role <span class="er-type">ENUM(ADMIN, WARDEN...)</span></div>
+                </div>
+
+                <!-- Table 6: resolutions -->
+                <div class="er-table">
+                    <div class="er-table-header">
+                        <span>✍️ resolutions</span>
+                        <small style="color: var(--accent-emerald);">1:1 Relation</small>
+                    </div>
+                    <div class="er-field"><span class="er-key">🔑 PK</span> resolution_id <span class="er-type">INT AUTO_INC</span></div>
+                    <div class="er-field"><span class="er-key">★ 🔗</span> complaint_id <span class="er-type">INT (UQ 1:1)</span></div>
+                    <div class="er-field"><span class="er-key">🔗 FK</span> resolved_by_staff_id <span class="er-type">INT -> staff</span></div>
+                    <div class="er-field">resolution_summary <span class="er-type">TEXT</span></div>
+                    <div class="er-field">student_rating <span class="er-type">INT (1-5)</span></div>
+                </div>
+
+                <!-- Table 7: audit_logs -->
+                <div class="er-table">
+                    <div class="er-table-header">
+                        <span>⛓️ audit_logs</span>
+                        <small style="color: var(--accent-amber);">Phase 4 Integrity</small>
+                    </div>
+                    <div class="er-field"><span class="er-key">🔑 PK</span> log_id <span class="er-type">INT AUTO_INC</span></div>
+                    <div class="er-field"><span class="er-key">🔗 FK</span> complaint_id <span class="er-type">INT -> complaints</span></div>
+                    <div class="er-field">action_type <span class="er-type">VARCHAR(50)</span></div>
+                    <div class="er-field">previous_status, new_status <span class="er-type">VARCHAR</span></div>
+                    <div class="er-field">performed_by, timestamp <span class="er-type">VARCHAR, TIMESTAMP</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Demo Accounts Quick-Fill Section -->
+        <section class="table-card" style="margin-bottom: 60px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="font-size: 1.2rem; color: #fff; font-weight: 700;">
+                        ⚡ 1-Click Demo Personas (Instant Lab Evaluation)
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.88rem;">
+                        Click any role to test full user journeys for students, grievance officers, wardens, and administrators.
+                    </p>
+                </div>
+                <a href="login.html" class="btn btn-secondary btn-sm">Go to Login Page 🔑</a>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+                <div class="demo-chip" style="cursor: pointer;" onclick="quickDemoLogin('26MCA001', 'student123')">
+                    <div>
+                        <strong style="color: #fff;">👨‍🎓 Rahul Sharma</strong>
+                        <div style="font-size: 0.76rem; color: var(--text-muted);">Roll: 26MCA001 (Student)</div>
+                    </div>
+                    <span class="btn btn-primary btn-sm" style="font-size: 0.75rem; padding: 4px 10px;">Login ➜</span>
+                </div>
+
+                <div class="demo-chip" style="cursor: pointer;" onclick="quickDemoLogin('warden@university.edu', 'officer123')">
+                    <div>
+                        <strong style="color: #fff;">🛡️ Dr. Rajiv Mathur</strong>
+                        <div style="font-size: 0.76rem; color: var(--text-muted);">Chief Hostel Warden</div>
+                    </div>
+                    <span class="btn btn-primary btn-sm" style="font-size: 0.75rem; padding: 4px 10px;">Login ➜</span>
+                </div>
+
+                <div class="demo-chip" style="cursor: pointer;" onclick="quickDemoLogin('amit.it@university.edu', 'officer123')">
+                    <div>
+                        <strong style="color: #fff;">⚡ Mr. Amit Saxena</strong>
+                        <div style="font-size: 0.76rem; color: var(--text-muted);">Campus Network Admin</div>
+                    </div>
+                    <span class="btn btn-primary btn-sm" style="font-size: 0.75rem; padding: 4px 10px;">Login ➜</span>
+                </div>
+
+                <div class="demo-chip" style="cursor: pointer;" onclick="quickDemoLogin('admin@university.edu', 'admin123')">
+                    <div>
+                        <strong style="color: #fff;">🏛️ Dean Dr. Ramesh Sharma</strong>
+                        <div style="font-size: 0.76rem; color: var(--text-muted);">Academic Affairs Dean</div>
+                    </div>
+                    <span class="btn btn-primary btn-sm" style="font-size: 0.75rem; padding: 4px 10px;">Login ➜</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>🎓 Student Complaint Management System • Course 26MCD1L211: Advanced DBMS Practical</p>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">Evaluated across 4 Phases • MySQL 8.0 &amp; Relational Engine</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        function quickDemoLogin(user, pass) {
+            const u = clientDB.authenticate(user, pass);
+            if (u) {
+                Session.setUser(u);
+                showToast(`Logged in as ${u.fullName}! Redirecting...`, 'success');
+                setTimeout(() => {
+                    window.location.href = u.role === 'STUDENT' ? 'student-dashboard.html' : 'admin-portal.html';
+                }, 400);
+            }
+        }
+    </script>
+</body>
+</html>

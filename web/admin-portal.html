@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer &amp; Admin Portal - CampusCare | ADBMS Practical</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="admin-portal.html" class="brand">
+                <div class="brand-icon">🛡️</div>
+                <span>CampusCare <small style="font-size: 0.72rem; color: var(--accent-cyan); font-weight: 600; margin-left: 4px;">Officer Portal</small></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="admin-portal.html" class="nav-link active">Grievance Queue</a></li>
+                <li><a href="sql-workbench.html" class="nav-link" style="color: var(--accent-cyan); font-weight: 600;">⚡ SQL Workbench</a></li>
+                <li id="userNavSlot">
+                    <!-- Loaded dynamically via app.js -->
+                </li>
+                <li><button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme">☀️</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 36px; padding-bottom: 60px;">
+
+        <!-- Officer Greeting Banner -->
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px 28px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <span class="badge badge-resolved" style="margin-bottom: 8px;">Grievance Redressal Authority Session</span>
+                <h1 style="font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 4px;">
+                    Department Triage &amp; Resolution Queue
+                </h1>
+                <p id="adminOfficerName" style="color: var(--text-secondary); font-size: 0.92rem;">
+                    Dr. Rajiv Mathur (Chief Warden &amp; Grievance Officer)
+                </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="sql-workbench.html" class="btn btn-secondary btn-sm">🗄️ Run ADBMS Analytics ↗</a>
+                <button onclick="clientDB.resetToDefaults(); location.reload();" class="btn btn-secondary btn-sm" title="Reload original sample data">
+                    🔄 Reset Sample Records
+                </button>
+            </div>
+        </div>
+
+        <!-- Metrics Overview Grid -->
+        <div id="metricsContainer" class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value" id="adminMetricTotal">6</div>
+                <div class="metric-label">Total Assigned Complaints</div>
+                <div class="metric-trend" style="color: var(--brand-primary);">Live Campus Database</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="adminMetricPending" style="color: var(--accent-amber);">2</div>
+                <div class="metric-label">Pending Action</div>
+                <div class="metric-trend" style="color: var(--accent-amber);">Requires Inspection</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="adminMetricProgress" style="color: var(--accent-cyan);">2</div>
+                <div class="metric-label">In Progress</div>
+                <div class="metric-trend" style="color: var(--accent-cyan);">Technician Dispatched</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="adminMetricResolved" style="color: var(--accent-emerald);">2</div>
+                <div class="metric-label">Resolved &amp; Closed</div>
+                <div class="metric-trend" style="color: var(--accent-emerald);">Atomically Committed</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="adminMetricRate" style="color: #38bdf8;">50%</div>
+                <div class="metric-label">Resolution SLA Rate</div>
+                <div class="metric-trend" style="color: #38bdf8;">Average Performance</div>
+            </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
+            <div style="display: flex; gap: 12px; align-items: center; flex: 1; max-width: 420px;">
+                <input type="text" id="adminSearchInput" class="form-control" placeholder="🔍 Search grievances by tracking ID, student, or title..." style="padding: 10px 14px;">
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <select id="adminDeptFilter" class="form-control" style="width: auto; min-width: 180px; cursor: pointer; padding: 10px 14px;">
+                    <option value="ALL">All Departments</option>
+                    <option value="1">Computer Science &amp; IT</option>
+                    <option value="2">Mechanical &amp; Civil</option>
+                    <option value="3">Hostel &amp; Residential</option>
+                    <option value="4">Accounts &amp; Finance</option>
+                    <option value="5">Campus Network &amp; IT</option>
+                    <option value="6">Examination Cell</option>
+                </select>
+                <select id="adminStatusFilter" class="form-control" style="width: auto; min-width: 150px; cursor: pointer; padding: 10px 14px;">
+                    <option value="ALL">All Statuses</option>
+                    <option value="PENDING">Pending Only</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="RESOLVED">Resolved Only</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Complaints Queue Table -->
+        <div class="table-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="font-size: 1.2rem; color: #fff; font-weight: 700;">📋 Campus Grievance Queue</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.84rem;">Phase 3 Relational View: <code>vw_active_complaints</code></p>
+                </div>
+                <span class="badge badge-progress">Live View Active</span>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tracking ID</th>
+                            <th>Student</th>
+                            <th>Title &amp; Category</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Assigned Officer</th>
+                            <th>Created Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminComplaintTableBody">
+                        <!-- Loaded dynamically via app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Phase 4 Transaction Resolution Modal -->
+    <div id="resolveModal" class="modal-overlay">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff;">✍️ Execute Resolution (ACID Transaction)</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Demonstrating Phase 4 Atomic Commit across 3 Relations</p>
+                </div>
+                <button onclick="closeResolveModal()" style="background:none; border:none; color:var(--text-muted); font-size:1.8rem; cursor:pointer;">&times;</button>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 18px;">
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Resolving Ticket:</span>
+                <div id="resolve_trackingDisplay" style="color: var(--accent-cyan); font-weight: 700; font-size: 0.95rem; margin-top: 2px;"></div>
+            </div>
+
+            <form id="resolveForm">
+                <input type="hidden" id="resolve_complaintId">
+
+                <div class="form-group">
+                    <label class="form-label">Official Resolution Summary &amp; Corrective Action Taken *</label>
+                    <textarea id="resolve_summary" class="form-control" rows="4" 
+                              placeholder="Detail the technical/administrative steps taken (e.g. technician replaced faulty geyser coil, unblocked network MAC address, reversed duplicate fee charge)..." required></textarea>
+                </div>
+
+                <!-- Transaction Stepper Display -->
+                <div id="transactionStepDisplay" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 20px; font-size: 0.84rem; color: #6ee7b7;">
+                    <div style="font-weight: 700; margin-bottom: 6px;">⚡ Phase 4 Atomic Transaction Lifecycle:</div>
+                    <div style="font-family: monospace; font-size: 0.8rem; line-height: 1.6;">
+                        1. START TRANSACTION;<br>
+                        2. UPDATE complaints SET status='RESOLVED' WHERE id=...;<br>
+                        3. INSERT INTO resolutions (...) VALUES (...);<br>
+                        4. INSERT INTO audit_logs (...) VALUES (...);<br>
+                        5. COMMIT; -- Guarantees atomicity and durability!
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeResolveModal()">Cancel</button>
+                    <button type="submit" class="btn btn-success">✅ Commit Resolution (ACID)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Student Complaint Management System • Course 26MCD1L211: ADBMS Practical</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Student Complaint Management System | ADBMS Practical</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">🎓</div>
+                <span>CampusCare <small style="font-size: 0.72rem; color: var(--accent-cyan); font-weight: 600; margin-left: 4px;">Auth</small></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="sql-workbench.html" class="nav-link">SQL Workbench</a></li>
+                <li><a href="register.html" class="nav-link">Student Register</a></li>
+                <li><button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme">☀️</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="auth-wrapper">
+        <div class="auth-card">
+
+            <div style="text-align: center; margin-bottom: 28px;">
+                <div style="font-size: 2.5rem; margin-bottom: 8px;">🔐</div>
+                <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; color: #fff;">Portal Sign In</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    Sign in using your Student Roll Number or Official Staff Email
+                </p>
+            </div>
+
+            <div id="loginMessage" role="alert" aria-live="polite" hidden style="margin-bottom: 18px; padding: 12px; border-radius: var(--radius-sm); color: var(--accent-rose); background: rgba(244, 63, 94, 0.12); font-size: 0.88rem; border: 1px solid rgba(244, 63, 94, 0.3);"></div>
+
+            <form id="loginForm" method="POST" action="/login">
+                <div class="form-group">
+                    <label for="identifier" class="form-label">Student Roll Number / Official Staff Email *</label>
+                    <input type="text" id="identifier" name="identifier" class="form-control" 
+                           placeholder="e.g. 26MCA001 or warden@university.edu" required autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <label for="password" class="form-label" style="margin-bottom: 0;">Password *</label>
+                        <span id="togglePasswordBtn" style="font-size: 0.78rem; color: var(--brand-primary); cursor: pointer; font-weight: 600;">Show 👁️</span>
+                    </div>
+                    <input type="password" id="password" name="password" class="form-control" 
+                           placeholder="••••••••" required autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="padding: 13px; font-size: 1rem; margin-top: 8px;">
+                    🚀 Sign In to Grievance Portal
+                </button>
+            </form>
+
+            <!-- 1-Click Quick Demo Accounts (For Viva & Presentation) -->
+            <div style="background: rgba(255,255,255,0.03); border: 1px dashed rgba(99,102,241,0.3); border-radius: var(--radius-sm); padding: 18px; margin-top: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--accent-cyan);">
+                        ⚡ 1-Click Demo Accounts (Click to Fill &amp; Login)
+                    </span>
+                    <span class="badge badge-resolved" style="font-size: 0.65rem;">Presentation Ready</span>
+                </div>
+                <div class="demo-chips">
+                    <div class="demo-chip" data-user="26MCA001" data-pass="student123">
+                        <div>
+                            <strong>👨‍🎓 Rahul Sharma</strong>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Student (Cauvery C-304) • 26MCA001</div>
+                        </div>
+                        <span style="font-size: 0.76rem; color: var(--brand-primary); font-weight: 600;">Select ➜</span>
+                    </div>
+                    <div class="demo-chip" data-user="26MCA014" data-pass="student123">
+                        <div>
+                            <strong>👩‍🎓 Ananya Iyer</strong>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Student (Day Scholar) • 26MCA014</div>
+                        </div>
+                        <span style="font-size: 0.76rem; color: var(--brand-primary); font-weight: 600;">Select ➜</span>
+                    </div>
+                    <div class="demo-chip" data-user="warden@university.edu" data-pass="officer123">
+                        <div>
+                            <strong>🛡️ Dr. Rajiv Mathur</strong>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Chief Hostel Warden &amp; Grievance Officer</div>
+                        </div>
+                        <span style="font-size: 0.76rem; color: var(--brand-primary); font-weight: 600;">Select ➜</span>
+                    </div>
+                    <div class="demo-chip" data-user="amit.it@university.edu" data-pass="officer123">
+                        <div>
+                            <strong>⚡ Mr. Amit Saxena</strong>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Campus IT &amp; WiFi Network Admin</div>
+                        </div>
+                        <span style="font-size: 0.76rem; color: var(--brand-primary); font-weight: 600;">Select ➜</span>
+                    </div>
+                    <div class="demo-chip" data-user="admin@university.edu" data-pass="admin123">
+                        <div>
+                            <strong>🏛️ Dean Dr. Ramesh Sharma</strong>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Academic Affairs Dean &amp; Admin</div>
+                        </div>
+                        <span style="font-size: 0.76rem; color: var(--brand-primary); font-weight: 600;">Select ➜</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 22px; font-size: 0.88rem; color: var(--text-secondary);">
+                New student without an account? <a href="register.html" style="color: var(--brand-primary); font-weight: 600;">Register Here</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Student Complaint Management System • Course 26MCD1L211: ADBMS Practical</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Password toggle
+        const toggleBtn = document.getElementById('togglePasswordBtn');
+        const passInput = document.getElementById('password');
+        if (toggleBtn && passInput) {
+            toggleBtn.addEventListener('click', () => {
+                if (passInput.type === 'password') {
+                    passInput.type = 'text';
+                    toggleBtn.textContent = 'Hide 🙈';
+                } else {
+                    passInput.type = 'password';
+                    toggleBtn.textContent = 'Show 👁️';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

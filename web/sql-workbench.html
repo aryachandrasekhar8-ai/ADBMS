@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADBMS SQL Workbench - CampusCare | Course 26MCD1L211</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">🗄️</div>
+                <span>CampusCare <small style="font-size: 0.72rem; color: var(--accent-cyan); font-weight: 600; margin-left: 4px;">SQL Workbench</small></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="sql-workbench.html" class="nav-link active">SQL Workbench</a></li>
+                <li><a href="login.html" class="nav-link">Sign In</a></li>
+                <li id="userNavSlot"></li>
+                <li><button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme">☀️</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 36px; padding-bottom: 60px;">
+
+        <!-- Header Title Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
+            <div>
+                <span class="hero-pill" style="margin-bottom: 8px;">Course 26MCD1L211 • Practical Evaluation Engine</span>
+                <h1 style="font-size: 1.85rem; font-weight: 800; color: #fff; margin-bottom: 4px;">
+                    ADBMS Interactive Query &amp; Transaction Workbench
+                </h1>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                    Execute live relational queries, inspect multi-table views, correlated subqueries, and ACID transaction lifecycles
+                </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="schema.sql" download class="btn btn-secondary btn-sm">💾 Download schema.sql</a>
+                <button onclick="document.getElementById('vivaFab').click();" class="btn btn-primary btn-sm">🎓 Viva Prep Cheat Sheet</button>
+            </div>
+        </div>
+
+        <!-- 4-Phases Navigation Tabs -->
+        <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="tabInteractive">⚡ Live Query Runner</button>
+            <button class="tab-btn" data-tab="tabPhase1">📘 Phase 1: 3NF Normalization Proof</button>
+            <button class="tab-btn" data-tab="tabPhase3Views">📊 Phase 3: Views &amp; Stored Procedures</button>
+            <button class="tab-btn" data-tab="tabPhase4Acid">🛡️ Phase 4: ACID &amp; Savepoints</button>
+        </div>
+
+        <!-- TAB 1: Live Query Runner -->
+        <div id="tabInteractive" class="tab-pane active">
+
+            <!-- Query Selector Control Bar -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; margin-bottom: 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+                <label style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary); white-space: nowrap;">
+                    Select Practical Scenario:
+                </label>
+                <select id="workbenchQuerySelect" class="form-control" style="flex: 1; min-width: 300px; cursor: pointer; font-weight: 600;">
+                    <option value="phase2_aggregates">Phase 2: DML Aggregate Functions &amp; Department GROUP BY / HAVING (CLO2)</option>
+                    <option value="phase3_joins">Phase 3: Multi-Table Joins &amp; Reusable Relational View (CLO2, CLO3)</option>
+                    <option value="phase3_nested">Phase 3: Correlated Subquery - Departments Exceeding Campus Average (CLO3)</option>
+                    <option value="phase4_transaction">Phase 4: ACID Transaction Demonstration with Atomic Commit (CLO3)</option>
+                </select>
+                <button id="btnRunQuery" class="btn btn-primary" style="padding: 11px 26px;">
+                    ▶ Execute Query
+                </button>
+            </div>
+
+            <!-- SQL Console Buffer -->
+            <div style="margin-bottom: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--accent-cyan);">
+                        🖥️ SQL Query Buffer (Executable Syntax)
+                    </span>
+                    <span style="font-size: 0.78rem; color: var(--text-muted); font-family: monospace;">Dialect: MySQL 8.0 / InnoDB Engine</span>
+                </div>
+                <pre id="sqlConsole" class="sql-console"></pre>
+            </div>
+
+            <!-- Results Table -->
+            <div class="table-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <h3 style="font-size: 1.15rem; color: #fff; font-weight: 700;">📊 Live Relational Output</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Rendered directly from relational schema records</p>
+                    </div>
+                    <span id="resultRowCount" class="badge badge-resolved">Ready</span>
+                </div>
+                <div id="workbenchResults" style="overflow-x: auto;">
+                    <!-- Populated dynamically via app.js -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TAB 2: Phase 1: 3NF Normalization Proof -->
+        <div id="tabPhase1" class="tab-pane">
+            <div class="table-card">
+                <h3 style="font-size: 1.3rem; color: #fff; font-weight: 700; margin-bottom: 12px;">
+                    📘 Phase 1: Normalization Proof up to Third Normal Form (3NF)
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 24px; line-height: 1.6;">
+                    The unnormalized grievance dataset suffered from significant redundancy and insertion/deletion/update anomalies. Here is the formal step-by-step mathematical decomposition proving 3NF compliance.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+
+                    <!-- UNF -->
+                    <div style="background: rgba(244, 63, 94, 0.05); border: 1px solid rgba(244, 63, 94, 0.25); border-radius: var(--radius-sm); padding: 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <strong style="color: var(--accent-rose); font-size: 1rem;">0NF / UNF (Unnormalized Flat Sheet)</strong>
+                            <span class="badge badge-rejected">High Redundancy &amp; Anomalies</span>
+                        </div>
+                        <code style="display: block; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 4px; font-size: 0.85rem; color: #fb7185; margin-bottom: 10px;">
+                            Grievance_Flat(complaint_id, student_roll, student_name, student_dept, dept_hod, dept_email, category, sla_hours, title, status, officer_name, resolution, rating)
+                        </code>
+                        <ul style="font-size: 0.85rem; color: var(--text-secondary); padding-left: 20px; line-height: 1.6;">
+                            <li><strong>Update Anomaly:</strong> Changing an officer's email or HOD requires modifying hundreds of complaint rows.</li>
+                            <li><strong>Insertion Anomaly:</strong> Cannot insert a new academic department without first lodging a fake complaint.</li>
+                            <li><strong>Deletion Anomaly:</strong> Deleting a student's complaint deletes the entire record of the department.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 1NF -->
+                    <div style="background: rgba(99, 102, 241, 0.05); border: 1px solid rgba(99, 102, 241, 0.25); border-radius: var(--radius-sm); padding: 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <strong style="color: var(--brand-primary); font-size: 1rem;">1NF (First Normal Form)</strong>
+                            <span class="badge badge-progress">Atomic Values Achieved</span>
+                        </div>
+                        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 8px;">
+                            <strong>Rule:</strong> All attributes must contain atomic (indivisible) values, no repeating groups, and unique primary keys.
+                        </p>
+                        <div style="font-size: 0.84rem; color: var(--text-primary); line-height: 1.6;">
+                            ✔ Composite name decomposed into <code>first_name</code> and <code>last_name</code>.<br>
+                            ✔ Multi-valued grievance updates separated into an independent <code>audit_logs</code> relation.<br>
+                            ✔ Unique primary keys assigned to every relation.
+                        </div>
+                    </div>
+
+                    <!-- 2NF -->
+                    <div style="background: rgba(6, 182, 212, 0.05); border: 1px solid rgba(6, 182, 212, 0.25); border-radius: var(--radius-sm); padding: 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <strong style="color: var(--accent-cyan); font-size: 1rem;">2NF (Second Normal Form)</strong>
+                            <span class="badge badge-progress">No Partial Dependencies</span>
+                        </div>
+                        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 8px;">
+                            <strong>Rule:</strong> Table must be in 1NF and all non-key attributes must depend on the <em>entire</em> candidate key (no partial functional dependency).
+                        </p>
+                        <div style="font-size: 0.84rem; color: var(--text-primary); line-height: 1.6;">
+                            ✔ All tables use single-column surrogate primary keys (<code>complaint_id</code>, <code>student_id</code>, <code>department_id</code>).<br>
+                            ✔ Because no composite primary keys exist, <strong>partial dependencies are mathematically impossible</strong>.
+                        </div>
+                    </div>
+
+                    <!-- 3NF -->
+                    <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: var(--radius-sm); padding: 18px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <strong style="color: var(--accent-emerald); font-size: 1rem;">3NF (Third Normal Form)</strong>
+                            <span class="badge badge-resolved">No Transitive Dependencies</span>
+                        </div>
+                        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 8px;">
+                            <strong>Rule:</strong> Table must be in 2NF and contain no transitive dependencies (where a non-key attribute determines another non-key attribute: $X \rightarrow Y \rightarrow Z$).
+                        </p>
+                        <div style="font-size: 0.84rem; color: var(--text-primary); line-height: 1.6;">
+                            ✔ <em>Transitive Dependency 1:</em> <code>complaint_id -> category_id -> sla_hours</code>.<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;→ <strong>Decomposition:</strong> Extracted into <code>categories(category_id, category_name, sla_hours)</code>.<br>
+                            ✔ <em>Transitive Dependency 2:</em> <code>complaint_id -> department_id -> head_of_dept, contact_email</code>.<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;→ <strong>Decomposition:</strong> Extracted into <code>departments(department_id, dept_code, dept_name, head_of_dept, contact_email)</code>.<br>
+                            ✔ <em>Transitive Dependency 3:</em> <code>complaint_id -> resolution_id -> student_rating, feedback</code>.<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;→ <strong>Decomposition:</strong> Decoupled into 1:1 relation <code>resolutions</code>.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: Phase 3 Views & Stored Procedures -->
+        <div id="tabPhase3Views" class="tab-pane">
+            <div class="table-card">
+                <h3 style="font-size: 1.3rem; color: #fff; font-weight: 700; margin-bottom: 12px;">
+                    📊 Phase 3: Relational Views &amp; Stored Procedures
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 24px;">
+                    Database Views abstract complex multi-table joins into reusable queries, while Stored Procedures encapsulate business workflows and SLA calculations.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <!-- View 1 -->
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <strong style="color: var(--accent-cyan); font-size: 0.95rem;">View 1: vw_active_complaints (Joins 5 Tables)</strong>
+                            <span class="badge badge-resolved">Live View</span>
+                        </div>
+                        <pre class="sql-console">CREATE OR REPLACE VIEW vw_active_complaints AS
+SELECT 
+    c.complaint_id, c.tracking_id, c.title, c.priority, c.status,
+    CONCAT(s.first_name, ' ', s.last_name) AS student_name, s.roll_no,
+    cat.category_name, d.dept_name AS target_department,
+    COALESCE(st.full_name, 'Unassigned') AS assigned_officer,
+    CASE 
+        WHEN c.status = 'RESOLVED' THEN 'COMPLETED'
+        WHEN NOW() > c.expected_resolution_date THEN 'BREACHED (OVERDUE)'
+        ELSE 'WITHIN_SLA'
+    END AS sla_status
+FROM complaints c
+INNER JOIN students s ON c.student_id = s.student_id
+INNER JOIN categories cat ON c.category_id = cat.category_id
+INNER JOIN departments d ON c.department_id = d.department_id
+LEFT JOIN staff st ON c.assigned_staff_id = st.staff_id;</pre>
+                    </div>
+
+                    <!-- Stored Procedure 1 -->
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <strong style="color: var(--brand-primary); font-size: 0.95rem;">Stored Procedure: sp_register_complaint (Automated SLA Calculation)</strong>
+                            <span class="badge badge-progress">Stored Procedure</span>
+                        </div>
+                        <pre class="sql-console">DELIMITER //
+CREATE PROCEDURE sp_register_complaint(
+    IN p_student_id INT,
+    IN p_category_id INT,
+    IN p_title VARCHAR(150),
+    IN p_description TEXT,
+    IN p_priority VARCHAR(20),
+    OUT p_tracking_id VARCHAR(30)
+)
+BEGIN
+    DECLARE v_dept_id INT;
+    DECLARE v_sla_hours INT;
+    DECLARE v_exp_date DATETIME;
+    DECLARE v_track VARCHAR(30);
+
+    -- Calculate SLA from category definition
+    SELECT default_department_id, sla_hours INTO v_dept_id, v_sla_hours
+    FROM categories WHERE category_id = p_category_id;
+
+    SET v_exp_date = DATE_ADD(NOW(), INTERVAL v_sla_hours HOUR);
+    SET v_track = CONCAT('GRV-', YEAR(NOW()), '-', LPAD(FLOOR(RAND() * 8999 + 1000), 4, '0'));
+    SET p_tracking_id = v_track;
+
+    INSERT INTO complaints (tracking_id, student_id, category_id, department_id, title, description, priority, expected_resolution_date)
+    VALUES (v_track, p_student_id, p_category_id, v_dept_id, p_title, p_description, p_priority, v_exp_date);
+
+    INSERT INTO audit_logs (complaint_id, action_type, new_status, performed_by, log_details)
+    VALUES (LAST_INSERT_ID(), 'SUBMISSION', 'PENDING', 'Student', CONCAT('Assigned ID: ', v_track));
+END //
+DELIMITER ;</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: Phase 4 ACID Transactions & Savepoints -->
+        <div id="tabPhase4Acid" class="tab-pane">
+            <div class="table-card">
+                <h3 style="font-size: 1.3rem; color: #fff; font-weight: 700; margin-bottom: 12px;">
+                    🛡️ Phase 4: ACID Transaction Handling &amp; Savepoints
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 24px;">
+                    Ensures strict Atomicity and Durability across multi-table writes using InnoDB transactional engine.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <strong style="color: var(--accent-emerald); font-size: 0.95rem;">Atomic Resolution Transaction (sp_resolve_complaint)</strong>
+                            <span class="badge badge-resolved">ACID Enforced</span>
+                        </div>
+                        <pre class="sql-console">DELIMITER //
+CREATE PROCEDURE sp_resolve_complaint(
+    IN p_complaint_id INT,
+    IN p_staff_id INT,
+    IN p_summary TEXT
+)
+BEGIN
+    -- Rollback on any SQLEXCEPTION to guarantee Atomicity
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
+    -- Step 1: Update Complaint Status
+    UPDATE complaints 
+    SET status = 'RESOLVED', updated_at = NOW() 
+    WHERE complaint_id = p_complaint_id;
+
+    -- Step 2: Insert into Resolutions Table
+    INSERT INTO resolutions (complaint_id, resolved_by_staff_id, resolution_summary, resolved_at)
+    VALUES (p_complaint_id, p_staff_id, p_summary, NOW())
+    ON DUPLICATE KEY UPDATE resolution_summary = p_summary, resolved_at = NOW();
+
+    -- Step 3: Record in Immutable Audit Log
+    INSERT INTO audit_logs (complaint_id, action_type, previous_status, new_status, performed_by, log_details)
+    VALUES (p_complaint_id, 'RESOLUTION', 'IN_PROGRESS', 'RESOLVED', 'Staff Officer', p_summary);
+
+    COMMIT; -- All 3 statements succeed atomically or none do!
+END //
+DELIMITER ;</pre>
+                    </div>
+
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <strong style="color: var(--accent-amber); font-size: 0.95rem;">Savepoint &amp; Partial Rollback Scenario (sp_reassign_with_savepoint)</strong>
+                            <span class="badge badge-progress">Savepoint Demo</span>
+                        </div>
+                        <pre class="sql-console">DELIMITER //
+CREATE PROCEDURE sp_reassign_with_savepoint(
+    IN p_complaint_id INT,
+    IN p_new_staff_id INT,
+    IN p_should_fail BOOLEAN
+)
+BEGIN
+    START TRANSACTION;
+    
+    -- Step 1: Update Assignee
+    UPDATE complaints SET assigned_staff_id = p_new_staff_id, status = 'IN_PROGRESS' 
+    WHERE complaint_id = p_complaint_id;
+
+    SAVEPOINT before_audit; -- Create intermediate checkpoint
+
+    IF p_should_fail THEN
+        -- Rollback solely to savepoint without aborting entire transaction
+        ROLLBACK TO SAVEPOINT before_audit;
+        ROLLBACK; -- Abort
+    ELSE
+        INSERT INTO audit_logs (complaint_id, action_type, previous_status, new_status, performed_by, log_details)
+        VALUES (p_complaint_id, 'REASSIGNMENT', 'PENDING', 'IN_PROGRESS', 'System Admin', 'Reassigned');
+        COMMIT; -- Finalize
+    END IF;
+END //
+DELIMITER ;</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Student Complaint Management System • Course 26MCD1L211: Advanced DBMS Practical</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

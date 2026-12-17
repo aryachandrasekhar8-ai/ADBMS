@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - CampusCare | ADBMS Practical</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="student-dashboard.html" class="brand">
+                <div class="brand-icon">🎓</div>
+                <span>CampusCare <small style="font-size: 0.72rem; color: var(--accent-cyan); font-weight: 600; margin-left: 4px;">Student Portal</small></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="student-dashboard.html" class="nav-link active">My Grievances</a></li>
+                <li><a href="sql-workbench.html" class="nav-link" style="color: var(--accent-cyan); font-weight: 600;">⚡ SQL Workbench</a></li>
+                <li id="userNavSlot">
+                    <!-- Populated by app.js -->
+                </li>
+                <li><button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme">☀️</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 36px; padding-bottom: 60px;">
+
+        <!-- Student Greeting Banner -->
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px 28px; margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <span class="badge badge-progress" style="margin-bottom: 8px;">Authenticated Student Session</span>
+                <h1 style="font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 4px;">
+                    Welcome back, <span id="studentGreetingName" style="color: var(--brand-primary);">Rahul Sharma</span> 👋
+                </h1>
+                <p id="studentGreetingRoll" style="color: var(--text-secondary); font-size: 0.92rem;">
+                    26MCA001 • Computer Science &amp; Information Technology
+                </p>
+            </div>
+            <button class="btn btn-primary" onclick="document.getElementById('newComplaintModal').classList.add('active')" style="padding: 12px 24px; font-size: 0.96rem;">
+                ✍️ Lodge New Grievance
+            </button>
+        </div>
+
+        <!-- Student KPI Badges -->
+        <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 28px;">
+            <div class="metric-card">
+                <div class="metric-value" id="statTotalStudent">3</div>
+                <div class="metric-label">My Total Grievances</div>
+                <div class="metric-trend" style="color: var(--brand-primary);">Tracked in Relational DB</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="statPendingStudent" style="color: var(--accent-amber);">1</div>
+                <div class="metric-label">Awaiting Assignment / Action</div>
+                <div class="metric-trend" style="color: var(--accent-amber);">Auto-SLA Active</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" id="statResolvedStudent" style="color: var(--accent-emerald);">2</div>
+                <div class="metric-label">Successfully Resolved</div>
+                <div class="metric-trend" style="color: var(--accent-emerald);">Verified Solutions</div>
+            </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
+            <div style="display: flex; gap: 12px; align-items: center; flex: 1; max-width: 500px;">
+                <input type="text" id="studentSearchInput" class="form-control" placeholder="🔍 Search grievances by tracking ID, title, or category..." style="padding: 10px 14px;">
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <label style="font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap;">Filter Status:</label>
+                <select id="studentStatusFilter" class="form-control" style="width: auto; min-width: 160px; cursor: pointer; padding: 10px 14px;">
+                    <option value="ALL">All Grievances</option>
+                    <option value="PENDING">Pending Only</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="RESOLVED">Resolved Only</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Complaints Table Card -->
+        <div class="table-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="font-size: 1.2rem; color: #fff; font-weight: 700;">📜 My Grievances History</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.84rem;">Real-time status updates linked to departmental resolution officers</p>
+                </div>
+                <span class="badge badge-resolved">Live Database Records</span>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tracking ID</th>
+                            <th>Title &amp; Category</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Assigned Officer</th>
+                            <th>Logged At</th>
+                            <th>SLA Timeline</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintTableBody">
+                        <!-- Dynamically populated by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal: Lodge New Grievance -->
+    <div id="newComplaintModal" class="modal-overlay">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div>
+                    <h3 style="font-size: 1.35rem; font-weight: 800; color: #fff;">✍️ Lodge New Grievance</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Will be assigned a unique tracking ID and calculated SLA resolution deadline</p>
+                </div>
+                <button onclick="document.getElementById('newComplaintModal').classList.remove('active')" 
+                        style="background:none; border:none; color:var(--text-muted); font-size:1.8rem; cursor:pointer;">&times;</button>
+            </div>
+
+            <!-- Quick Template Autofill Chips for Demo/Viva -->
+            <div style="background: rgba(255,255,255,0.02); border: 1px dashed rgba(99,102,241,0.3); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 20px;">
+                <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--accent-cyan); display: block; margin-bottom: 8px;">
+                    ⚡ Quick Autofill Scenarios (For Live Presentation):
+                </span>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <button type="button" class="btn btn-secondary btn-sm template-chip" 
+                            data-cat="4" data-prio="HIGH"
+                            data-title="Hostel AP-C3 WiFi authentication failure" 
+                            data-desc="Hostel WiFi access point AP-C3 in Cauvery 3rd floor fails radius server authentication since this morning.">
+                        📶 WiFi Outage
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm template-chip" 
+                            data-cat="1" data-prio="CRITICAL"
+                            data-title="Room C-304 main power trip and switch spark" 
+                            data-desc="The main switchboard in room 304 sparked and tripped the circuit breaker, leaving room with no lights or fan.">
+                        ⚡ Electrical Fault
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm template-chip" 
+                            data-cat="2" data-prio="HIGH"
+                            data-title="Mess 1 drinking water cooler dispensing murky water" 
+                            data-desc="The filter in hostel Mess 1 cooler appears choked and dispensing discolored water. Urgent filter replacement needed.">
+                        🚰 Mess Water Cooler
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm template-chip" 
+                            data-cat="3" data-prio="MEDIUM"
+                            data-title="ADBMS Lab 4 PC 12 keyboard USB ports faulty" 
+                            data-desc="System 12 front USB ports not detecting mouse or keyboard during practical batch.">
+                        💻 Lab 4 PC Port
+                    </button>
+                </div>
+            </div>
+
+            <form id="newComplaintForm">
+                <div class="form-group">
+                    <label class="form-label">Grievance Category &amp; Target Department *</label>
+                    <select id="new_category" class="form-control" required style="cursor: pointer;">
+                        <option value="1">Hostel Room Maintenance (Hostel Dept • SLA: 24 Hours)</option>
+                        <option value="2">Mess &amp; Cafeteria Food Quality (Hostel Dept • SLA: 12 Hours)</option>
+                        <option value="3">Lab Equipment &amp; PC Fault (CS &amp; IT Dept • SLA: 48 Hours)</option>
+                        <option value="4">Campus WiFi &amp; Network Outage (Network IT • SLA: 24 Hours)</option>
+                        <option value="5">Fee Receipt &amp; Scholarship Discrepancy (Finance Dept • SLA: 72 Hours)</option>
+                        <option value="6">Exam Hall Ticket &amp; Marksheet Correction (Exam Cell • SLA: 48 Hours)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Urgency / Priority Level *</label>
+                    <select id="new_priority" class="form-control" style="cursor: pointer;">
+                        <option value="MEDIUM">Medium (Standard SLA)</option>
+                        <option value="HIGH">High (Urgent Campus Need)</option>
+                        <option value="CRITICAL">Critical (Immediate Health/Exam/Safety)</option>
+                        <option value="LOW">Low (Informational / Suggestion)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Grievance Title *</label>
+                    <input type="text" id="new_title" class="form-control" placeholder="Brief summary of the issue" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Detailed Description *</label>
+                    <textarea id="new_description" class="form-control" rows="4" placeholder="Provide full details, room number, or lab system number..." required></textarea>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('newComplaintModal').classList.remove('active')">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        🚀 Submit Grievance
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Rate Service (Student Rating & Feedback) -->
+    <div id="rateModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 520px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff;">⭐ Rate Grievance Redressal</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Help us improve campus services with your feedback</p>
+                </div>
+                <button onclick="closeRateModal()" style="background:none; border:none; color:var(--text-muted); font-size:1.8rem; cursor:pointer;">&times;</button>
+            </div>
+
+            <form id="rateForm">
+                <input type="hidden" id="rate_complaintId">
+
+                <div class="form-group" style="text-align: center; margin-bottom: 24px;">
+                    <label class="form-label" style="margin-bottom: 12px;">Overall Satisfaction Rating *</label>
+                    <div style="display: flex; justify-content: center; gap: 16px; font-size: 1.8rem;">
+                        <label style="cursor: pointer;"><input type="radio" name="rating" value="5" checked style="display: none;"> <span class="star-rating" data-val="5" style="color: #fbbf24;">★★★★★</span></label>
+                    </div>
+                    <div style="font-size: 0.85rem; color: var(--accent-emerald); font-weight: 600; margin-top: 6px;">5.0 - Excellent &amp; Timely Service</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Student Feedback &amp; Comments</label>
+                    <textarea id="rate_feedback" class="form-control" rows="3" placeholder="Share your experience with the resolution officer..."></textarea>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeRateModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Rating</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Student Complaint Management System • Course 26MCD1L211: ADBMS Practical</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

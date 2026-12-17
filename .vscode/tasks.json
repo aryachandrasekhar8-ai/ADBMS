@@ -1,0 +1,31 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Student Complaint System",
+            "type": "shell",
+            "command": ".\\run.bat",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Setup MySQL Database",
+            "type": "shell",
+            "command": ".\\setup-mysql.bat",
+            "problemMatcher": []
+        },
+        {
+            "label": "Compile Java Classes",
+            "type": "shell",
+            "command": ".\\compile.bat",
+            "problemMatcher": []
+        }
+    ]
+}
